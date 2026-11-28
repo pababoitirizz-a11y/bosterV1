@@ -1,26 +1,22 @@
 name: Build APK
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main, master ]
+on: [workflow_dispatch, push]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ekstrak proyek
-        run: unzip -o -q "*.zip"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.5
-      - name: Build release APK
+          gradle-version: 8.7
+      - run: unzip -q NexusGameBooster.zip
+      - run: gradle assembleDebug
         working-directory: NexusGameBooster
-        run: gradle assembleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: NexusGameBooster-APK
-          path: NexusGameBooster/app/build/outputs/apk/release/*.apk
+          name: NexusGameBooster-apk
+          path: NexusGameBooster/app/build/outputs/apk/debug/app-debug.apk
