@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ekstrak proyek
-        run: unzip -q NexusGameBooster.zip
+        run: unzip -o -q "*.zip"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
